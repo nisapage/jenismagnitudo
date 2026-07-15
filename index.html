@@ -1,0 +1,220 @@
+
+<style>
+*{box-sizing:border-box}
+.wrap{padding:1rem 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.tb{background:none;border:0.5px solid var(--border-strong);border-radius:20px;padding:5px 16px;font-size:13px;color:var(--text-secondary);cursor:pointer;transition:all .18s}
+.tb.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent);font-weight:500}
+.pnl{display:none}.pnl.on{display:block}
+.infobox{background:var(--surface-1);border:0.5px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:1.25rem}
+.infobox p{margin:0;font-size:13px;color:var(--text-secondary);line-height:1.6}
+.infobox p b{color:var(--text-primary);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:1rem}
+.card{background:var(--surface-1);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center}
+.card .lbl{font-size:11px;color:var(--text-secondary);margin-bottom:2px}
+.card .val{font-size:22px;font-weight:500;color:var(--text-primary)}
+.card .sub{font-size:10px;color:var(--text-muted);margin-top:2px}
+.note{font-size:12px;color:var(--text-secondary);margin-top:10px;line-height:1.6;border-left:3px solid var(--border-accent);padding-left:10px}
+</style>
+
+<div class="wrap">
+<div class="tabs">
+  <button class="tb on" onclick="sw(this,'s1')">🌟 Semu (m)</button>
+  <button class="tb" onclick="sw(this,'s2')">📏 Mutlak (M)</button>
+  <button class="tb" onclick="sw(this,'s3')">🔬 Spesifik (m_λ)</button>
+  <button class="tb" onclick="sw(this,'s4')">☀️ Bolometrik (m_bol)</button>
+</div>
+
+<!-- ===== SEMU ===== -->
+<div id="s1" class="pnl on">
+  <div class="infobox"><p><b>Magnitudo semu (m)</b> — seberapa terang bintang <em>kelihatannya</em> dari Bumi, tanpa peduli seberapa jauh jaraknya. Skala terbalik: nilai lebih kecil = lebih terang.</p></div>
+  <svg width="100%" viewBox="0 0 640 210" role="img">
+    <title>Magnitudo semu</title>
+    <desc>Bintang A dekat terlihat terang, Bintang B jauh terlihat redup.</desc>
+    <circle cx="72" cy="104" r="28" fill="#3B8BD4"/>
+    <text x="72" y="108" text-anchor="middle" font-size="18" fill="white">👁</text>
+    <text font-size="12" fill="#888780" text-anchor="middle" x="72" y="146">Bumi</text>
+    <text font-size="11" fill="#888780" text-anchor="middle" x="72" y="159">(kamu)</text>
+    <line x1="100" y1="104" x2="238" y2="82" stroke="#B4B2A9" stroke-width="0.8" stroke-dasharray="5 3"/>
+    <line x1="100" y1="104" x2="474" y2="82" stroke="#B4B2A9" stroke-width="0.8" stroke-dasharray="5 3"/>
+    <circle cx="268" cy="74" r="28" fill="#FAC775"/>
+    <text font-size="13" font-weight="500" fill="#3d3d3a" text-anchor="middle" x="268" y="116">Bintang A</text>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="268" y="130">dekat → terang</text>
+    <text font-size="12" font-weight="500" fill="#185FA5" text-anchor="middle" x="268" y="145">m = 1.0</text>
+    <circle cx="504" cy="74" r="10" fill="#FAC775" opacity=".5"/>
+    <text font-size="13" font-weight="500" fill="#3d3d3a" text-anchor="middle" x="504" y="100">Bintang B</text>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="504" y="114">jauh → redup</text>
+    <text font-size="12" font-weight="500" fill="#185FA5" text-anchor="middle" x="504" y="128">m = 5.0</text>
+    <rect x="150" y="167" width="340" height="34" rx="8" fill="#FAEEDA" stroke="#F9CB42" stroke-width="0.5"/>
+    <text font-size="12" fill="#633806" text-anchor="middle" x="320" y="182">⚠ Nilai lebih kecil (bahkan negatif)</text>
+    <text font-size="12" fill="#633806" text-anchor="middle" x="320" y="196">= makin TERANG (skala terbalik!)</text>
+  </svg>
+  <div class="cards">
+    <div class="card"><div class="lbl">Matahari</div><div class="val">−26.7</div></div>
+    <div class="card"><div class="lbl">Bulan purnama</div><div class="val">−12.7</div></div>
+    <div class="card"><div class="lbl">Sirius</div><div class="val">−1.46</div><div class="sub">paling terang di malam</div></div>
+    <div class="card"><div class="lbl">Batas mata</div><div class="val">+6.5</div><div class="sub">tanpa teleskop</div></div>
+  </div>
+</div>
+
+<!-- ===== MUTLAK ===== -->
+<div id="s2" class="pnl">
+  <div class="infobox"><p><b>Magnitudo mutlak (M)</b> — kecerlangan <em>sesungguhnya</em>. Semua bintang dibayangkan di jarak standar 10 parsec (≈32,6 tahun cahaya), lalu dibandingkan. Jadi adil dan objektif.</p></div>
+  <svg width="100%" viewBox="0 0 640 200" role="img">
+    <title>Magnitudo mutlak</title>
+    <desc>Dua bintang diletakkan di jarak standar 10 parsec untuk perbandingan yang adil.</desc>
+    <line x1="50" y1="148" x2="590" y2="148" stroke="#B4B2A9" stroke-width="1"/>
+    <line x1="50" y1="141" x2="50" y2="155" stroke="#B4B2A9" stroke-width="1.5"/>
+    <line x1="590" y1="141" x2="590" y2="155" stroke="#B4B2A9" stroke-width="1.5"/>
+    <text font-size="12" fill="#888780" text-anchor="middle" x="320" y="168">← 10 parsec (jarak standar untuk semua bintang) →</text>
+    <circle cx="50" cy="95" r="20" fill="#3B8BD4"/>
+    <text x="50" y="99" text-anchor="middle" font-size="13" fill="white">👁</text>
+    <text font-size="11" fill="#888780" text-anchor="middle" x="50" y="124">Bumi</text>
+    <line x1="70" y1="92" x2="558" y2="60" stroke="#B4B2A9" stroke-width="0.8" stroke-dasharray="5 3"/>
+    <line x1="70" y1="98" x2="558" y2="116" stroke="#B4B2A9" stroke-width="0.8" stroke-dasharray="5 3"/>
+    <circle cx="578" cy="55" r="10" fill="#FAC775" opacity=".7"/>
+    <text font-size="12" font-weight="500" fill="#3d3d3a" text-anchor="middle" x="578" y="36">Bintang C</text>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="578" y="23">intrinsik redup</text>
+    <text font-size="12" font-weight="500" fill="#185FA5" text-anchor="middle" x="578" y="11">M = +4.8</text>
+    <circle cx="578" cy="116" r="26" fill="#FAC775"/>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="578" y="152">Bintang D</text>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="578" y="164">intrinsik sangat terang</text>
+    <text font-size="12" font-weight="500" fill="#185FA5" text-anchor="middle" x="578" y="177">M = −7</text>
+    <rect x="210" y="68" width="210" height="40" rx="8" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+    <text font-size="12" fill="#27500A" text-anchor="middle" x="315" y="84">Jarak disamakan →</text>
+    <text font-size="12" fill="#27500A" text-anchor="middle" x="315" y="100">perbandingan jadi adil</text>
+  </svg>
+  <div class="cards">
+    <div class="card"><div class="lbl">Matahari</div><div class="val">+4.83</div><div class="sub">bintang biasa saja</div></div>
+    <div class="card"><div class="lbl">Sirius</div><div class="val">+1.43</div><div class="sub">lebih terang dari Matahari</div></div>
+    <div class="card"><div class="lbl">Deneb</div><div class="val">−7.0</div><div class="sub">super-raksasa</div></div>
+  </div>
+</div>
+
+<!-- ===== SPESIFIK ===== -->
+<div id="s3" class="pnl">
+  <div class="infobox"><p><b>Magnitudo spesifik (m_λ)</b> — bintang diukur hanya pada <em>satu panjang gelombang tertentu</em>. Seperti memotret bintang pakai filter warna satu per satu, lalu mencatat kecerahannya di tiap filter. Sistem paling umum: <b>UBV</b> (Ultraviolet, Biru, Visual).</p></div>
+  <svg width="100%" viewBox="0 0 640 230" role="img">
+    <title>Magnitudo spesifik dengan filter</title>
+    <desc>Cahaya bintang dilewatkan berbagai filter warna, masing-masing diukur kecerahannya secara terpisah.</desc>
+    <!-- Bintang -->
+    <circle cx="55" cy="115" r="22" fill="#FAC775"/>
+    <text font-size="12" fill="#5F5E5A" text-anchor="middle" x="55" y="149">Bintang</text>
+    <!-- Sinar ke filter-filter -->
+    <line x1="77" y1="115" x2="148" y2="115" stroke="#CCCCAA" stroke-width="2"/>
+    <!-- Filter stack -->
+    <rect x="148" y="50" width="28" height="26" rx="4" fill="#7B30BB" opacity=".85"/>
+    <rect x="148" y="80" width="28" height="26" rx="4" fill="#3355CC" opacity=".85"/>
+    <rect x="148" y="110" width="28" height="26" rx="4" fill="#22AA44" opacity=".85"/>
+    <rect x="148" y="140" width="28" height="26" rx="4" fill="#CCAA00" opacity=".9"/>
+    <rect x="148" y="170" width="28" height="26" rx="4" fill="#CC3300" opacity=".85"/>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="162" y="208">filter</text>
+    <!-- Garis dari masing-masing filter ke detektor -->
+    <line x1="176" y1="63"  x2="290" y2="63"  stroke="#9B30FF" stroke-width="1.8"/>
+    <line x1="176" y1="93"  x2="290" y2="93"  stroke="#4169E1" stroke-width="1.8"/>
+    <line x1="176" y1="123" x2="290" y2="123" stroke="#22A86B" stroke-width="1.8"/>
+    <line x1="176" y1="153" x2="290" y2="153" stroke="#AA8800" stroke-width="1.8"/>
+    <line x1="176" y1="183" x2="290" y2="183" stroke="#CC2200" stroke-width="1.8"/>
+    <!-- Kotak detektor + nilai -->
+    <rect x="290" y="44" width="110" height="26" rx="5" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+    <text font-size="12" fill="#3d3d3a" x="300" y="61">U  →  m_U = 5.2</text>
+    <rect x="290" y="78" width="110" height="26" rx="5" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+    <text font-size="12" fill="#3d3d3a" x="300" y="95">B  →  m_B = 4.8</text>
+    <rect x="290" y="108" width="110" height="26" rx="5" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+    <text font-size="12" fill="#3d3d3a" x="300" y="125">V  →  m_V = 4.5</text>
+    <rect x="290" y="138" width="110" height="26" rx="5" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+    <text font-size="12" fill="#3d3d3a" x="300" y="155">R  →  m_R = 4.2</text>
+    <rect x="290" y="168" width="110" height="26" rx="5" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+    <text font-size="12" fill="#3d3d3a" x="300" y="185">I   →  m_I = 3.9</text>
+    <!-- Indeks warna -->
+    <rect x="418" y="58" width="210" height="148" rx="10" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+    <text font-size="12" font-weight="500" fill="#27500A" x="428" y="78">Indeks warna:</text>
+    <text font-size="12" fill="#3B6D11" x="428" y="98">B − V = 4.8 − 4.5 = 0.3</text>
+    <text font-size="11" fill="#5F5E5A" x="428" y="114">(bintang cukup panas)</text>
+    <line x1="428" y1="122" x2="618" y2="122" stroke="#97C459" stroke-width="0.5"/>
+    <text font-size="11" fill="#27500A" x="428" y="138">B−V kecil → bintang panas</text>
+    <text font-size="11" fill="#27500A" x="428" y="154">(biru, banyak cahaya B)</text>
+    <text font-size="11" fill="#27500A" x="428" y="174">B−V besar → bintang dingin</text>
+    <text font-size="11" fill="#27500A" x="428" y="190">(merah, banyak cahaya R/I)</text>
+  </svg>
+  <p class="note">Bayangkan seperti memotret bintang pakai 5 kacamata warna berbeda, lalu mencatat "seberapa terang yang lolos tiap kacamata". Selisihnya (indeks warna) langsung menunjukkan suhu bintang!</p>
+</div>
+
+<!-- ===== BOLOMETRIK ===== -->
+<div id="s4" class="pnl">
+  <div class="infobox"><p><b>Magnitudo bolometrik (m_bol)</b> — mengukur <em>seluruh energi</em> yang dipancarkan bintang di semua panjang gelombang: sinar-X, UV, cahaya tampak, inframerah, dan radio sekaligus.</p></div>
+  <svg width="100%" viewBox="0 0 640 230" role="img">
+    <title>Magnitudo bolometrik</title>
+    <desc>Spektrum EM lengkap dengan zona tidak kasat mata di kiri dan kanan, dan zona cahaya tampak berwarna di tengah. Kurva bintang panas dan dingin menunjukkan puncak energi berbeda.</desc>
+    <defs>
+      <!-- Gradient HANYA zona cahaya tampak: ungu→merah -->
+      <linearGradient id="vis" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#8B00CC"/>
+        <stop offset="16%"  stop-color="#4169E1"/>
+        <stop offset="33%"  stop-color="#22BB55"/>
+        <stop offset="50%"  stop-color="#DDCC00"/>
+        <stop offset="66%"  stop-color="#EE7700"/>
+        <stop offset="100%" stop-color="#DD2200"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Label atas -->
+    <text font-size="13" font-weight="500" fill="#3d3d3a" text-anchor="middle" x="320" y="18">Seluruh spektrum elektromagnetik</text>
+
+    <!-- Zona kiri: tidak kasat mata (sinar-X / UV) — abu-abu gelap -->
+    <rect x="30" y="26" width="130" height="26" rx="0" fill="#444441"/>
+    <!-- Zona tengah: cahaya tampak — berwarna ungu ke merah -->
+    <rect x="160" y="26" width="200" height="26" fill="url(#vis)"/>
+    <!-- Zona kanan: tidak kasat mata (IR / radio) — abu-abu gelap -->
+    <rect x="360" y="26" width="250" height="26" rx="0" fill="#444441"/>
+    <!-- Rounded kiri dan kanan bar -->
+    <rect x="30" y="26" width="4" height="26" rx="2" fill="#444441"/>
+    <rect x="606" y="26" width="4" height="26" rx="2" fill="#444441"/>
+
+    <!-- Label zona -->
+    <text font-size="11" fill="#888780" text-anchor="middle" x="95"  y="67">UV / sinar-X</text>
+    <text font-size="11" fill="#888780" text-anchor="middle" x="95"  y="80">(tidak kasat mata)</text>
+    <text font-size="12" fill="#3d3d3a" text-anchor="middle" x="260" y="67">cahaya tampak</text>
+    <text font-size="11" fill="#5F5E5A" text-anchor="middle" x="260" y="80">ungu → merah 👁</text>
+    <text font-size="11" fill="#888780" text-anchor="middle" x="485" y="67">inframerah / radio</text>
+    <text font-size="11" fill="#888780" text-anchor="middle" x="485" y="80">(tidak kasat mata)</text>
+
+    <!-- Garis tepi jendela cahaya tampak -->
+    <line x1="160" y1="24" x2="160" y2="86" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 2"/>
+    <line x1="360" y1="24" x2="360" y2="86" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+    <!-- Sumbu X -->
+    <line x1="30" y1="175" x2="610" y2="175" stroke="#B4B2A9" stroke-width="0.8"/>
+    <text font-size="10" fill="#888780" x="30"  y="188">pendek (energi tinggi)</text>
+    <text font-size="10" fill="#888780" text-anchor="end" x="610" y="188">panjang (energi rendah)</text>
+
+    <!-- Kurva bintang panas (biru) — puncak di kiri/UV -->
+    <path d="M30 172 C60 130, 100 88, 160 92 C220 96, 290 120, 360 148 C440 168, 530 173, 610 174"
+          fill="none" stroke="#4169E1" stroke-width="2.2" stroke-dasharray="7 3"/>
+    <!-- Kurva bintang dingin (merah) — puncak di kanan/IR -->
+    <path d="M30 172 C80 170, 150 165, 220 148 C290 130, 360 105, 430 92 C490 80, 560 95, 610 110"
+          fill="none" stroke="#CC2200" stroke-width="2.2" stroke-dasharray="7 3"/>
+
+    <!-- Label kurva -->
+    <text font-size="12" fill="#4169E1" x="34" y="114">Bintang panas (biru)</text>
+    <text font-size="11" fill="#4169E1" x="34" y="128">puncak energi di UV</text>
+    <text font-size="12" fill="#CC2200" text-anchor="end" x="606" y="88">Bintang dingin (merah)</text>
+    <text font-size="11" fill="#CC2200" text-anchor="end" x="606" y="102">puncak energi di IR</text>
+
+    <!-- Koreksi bolometrik -->
+    <rect x="160" y="193" width="320" height="30" rx="8" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.5"/>
+    <text font-size="12" fill="#0C447C" text-anchor="middle" x="320" y="207">BC = m_bol − m_V</text>
+    <text font-size="11" fill="#185FA5" text-anchor="middle" x="320" y="219">koreksi energi yang tidak terlihat mata</text>
+  </svg>
+  <p class="note">Mengukur m_bol yang akurat harus pakai satelit di luar atmosfer — karena atmosfer Bumi menyerap UV dan IR sebelum sampai ke detektor di permukaan.</p>
+</div>
+</div>
+
+<script>
+function sw(btn,id){
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.pnl').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+</script>
